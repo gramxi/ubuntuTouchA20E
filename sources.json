@@ -13,5 +13,10 @@
     "repository": "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-gnu-6.3.1.git",
     "branch": "lineage-16.0",
     "commit": "eb2998abfd6a9bacef48f0c4cdd4952aefffe7d4"
+  },
+  "system_core": {
+    "repository": "https://github.com/LineageOS/android_system_core.git",
+    "branch": "lineage-17.1",
+    "commit": "6d27634866be5b646a8cea1f9abeae902fd831e5"
   }
 }
