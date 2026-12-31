@@ -1,0 +1,17 @@
+{
+  "kernel": {
+    "repository": "https://github.com/nikolaoskalomiris/android_kernel_samsung_universal7885.git",
+    "branch": "lineage-17.1",
+    "commit": "36f633d9125c224f4327127c4dd355b117b5d1cc"
+  },
+  "device_tree": {
+    "repository": "https://github.com/nikolaoskalomiris/android_device_samsung_a20e.git",
+    "branch": "lineage-17.1",
+    "commit": "a3a2d9ad59a464c867b1485ff06c8191c8eb6a13"
+  },
+  "toolchain": {
+    "repository": "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-gnu-6.3.1.git",
+    "branch": "lineage-16.0",
+    "commit": "eb2998abfd6a9bacef48f0c4cdd4952aefffe7d4"
+  }
+}

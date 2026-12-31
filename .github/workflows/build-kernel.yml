@@ -1,0 +1,33 @@
+name: kernel-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      defconfig:
+        description: Kernel defconfig
+        required: true
+        default: lineage-17.1_defconfig
+      android_major_version:
+        description: Android major version
+        required: true
+        default: p
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential bc bison flex libssl-dev libelf-dev git jq ca-certificates
+      - name: Fetch pinned sources
+        run: ./scripts/fetch-sources.sh
+      - name: Build kernel
+        env:
+          KERNEL_DEFCONFIG: ${{ inputs.defconfig }}
+          ANDROID_MAJOR_VERSION: ${{ inputs.android_major_version }}
+        run: ./scripts/build-kernel.sh
+      - name: Upload kernel
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-${{ inputs.defconfig }}
+          path: dist/
