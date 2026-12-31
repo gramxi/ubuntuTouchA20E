@@ -13,9 +13,11 @@ jobs="${JOBS:-$(nproc)}"
 cross_compile="${CROSS_COMPILE:-$toolchain/bin/aarch64-linux-gnu-}"
 
 export ANDROID_MAJOR_VERSION
+export HOST_EXTRACFLAGS="${HOST_EXTRACFLAGS:--fcommon}"
+export KCFLAGS="${KCFLAGS:--Wno-error} -D__ANDROID__"
 mkdir -p "$build_dir" "$output_dir"
 
 make -C "$kernel_source" O="$build_dir" ARCH=arm64 CROSS_COMPILE="$cross_compile" "$KERNEL_DEFCONFIG"
 make -C "$kernel_source" O="$build_dir" ARCH=arm64 CROSS_COMPILE="$cross_compile" olddefconfig
-make -C "$kernel_source" O="$build_dir" ARCH=arm64 CROSS_COMPILE="$cross_compile" -j"$jobs"
+make -C "$kernel_source" O="$build_dir" ARCH=arm64 CROSS_COMPILE="$cross_compile" -j"$jobs" Image modules dtbs
 cp "$build_dir/arch/arm64/boot/Image" "$output_dir/kernel-$KERNEL_DEFCONFIG"
