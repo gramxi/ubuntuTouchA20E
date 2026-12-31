@@ -29,3 +29,4 @@ mkdir -p "$sources_dir"
 fetch_source kernel
 fetch_source device_tree
 fetch_source toolchain
+fetch_source system_core

@@ -14,11 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential bc bison flex libssl-dev libelf-dev git jq ca-certificates
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential bc bison flex libssl-dev libelf-dev git jq cpio ca-certificates
       - name: Fetch pinned sources
         run: ./scripts/fetch-sources.sh
       - name: Build SM-A202F kernel
         run: ./scripts/build-a20e.sh
+      - name: Create test ramdisk
+        run: |
+          mkdir -p /tmp/a20e-test-ramdisk
+          printf '#!/bin/sh\nexit 0\n' > /tmp/a20e-test-ramdisk/init
+          chmod +x /tmp/a20e-test-ramdisk/init
+          (cd /tmp/a20e-test-ramdisk && find . -print0 | cpio --null -o --format=newc | gzip -9 > /tmp/a20e-test-ramdisk.cpio.gz)
+      - name: Package and verify test images
+        env:
+          KERNEL_IMAGE: ${{ github.workspace }}/dist/kernel-lineage-17.1_defconfig
+          RECOVERY_RAMDISK_IMAGE: /tmp/a20e-test-ramdisk.cpio.gz
+          OUTPUT_DIR: /tmp/a20e-test-images
+        run: |
+          ./scripts/package-a20e-images.sh
+          python3 scripts/verify_boot_image.py /tmp/a20e-test-images/boot.img
+          python3 scripts/verify_boot_image.py /tmp/a20e-test-images/recovery.img
       - name: Upload kernel
         uses: actions/upload-artifact@v4
         with:
