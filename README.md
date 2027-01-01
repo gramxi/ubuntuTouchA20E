@@ -8,7 +8,9 @@ Build automation for the Samsung Galaxy A20E (SM-A202F), using the LineageOS 17.
 - Out-of-tree arm64 kernel builds using `lineage-17.1_defconfig`
 - Android P compatibility for the kernel's sdcardfs Kconfig
 - Kernel image and European A20E DTBO variants
-- Kernel, DTBO, and boot/recovery image packaging; a complete Ubuntu Touch system image is not yet available
+- Kernel, DTBO, and boot/recovery image packaging
+- Halium 10.0/Q configuration and A20E device manifest scaffold
+- A complete Ubuntu Touch system image is not yet available
 
 ## Quick start
 
@@ -40,6 +42,17 @@ This writes `dist/boot.img` and `dist/recovery.img` using the A20E header versio
 The packager enforces the 37,748,736-byte boot and 55,574,528-byte recovery partition limits. Override `BOOT_PARTITION_SIZE` or `RECOVERY_PARTITION_SIZE` only for a different layout. Use `python3 scripts/verify_boot_image.py dist/boot.img` to validate the header and layout.
 
 Images made with a test ramdisk are for format validation only and are not flashable Ubuntu Touch images.
+
+## Halium 10.0 scaffold
+
+The [Halium 10.0 scaffold](halium/README.md) adds an Android Q kernel configuration fragment and an A20E device manifest. Build the Halium kernel with:
+
+```bash
+./scripts/fetch-sources.sh
+./scripts/build-a20e-halium.sh
+```
+
+The existing `scripts/build-a20e.sh` path remains Android P by default. The Halium scaffold does not include proprietary blobs or a complete Ubuntu Touch rootfs.
 
 ## GitHub Actions
 
