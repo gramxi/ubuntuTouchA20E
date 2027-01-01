@@ -2,6 +2,7 @@
 <manifest>
   <project path="device/samsung/a20e" name="nikolaoskalomiris/android_device_samsung_a20e" revision="a3a2d9ad59a464c867b1485ff06c8191c8eb6a13" />
   <project path="kernel/samsung/universal7885" name="nikolaoskalomiris/android_kernel_samsung_universal7885" revision="36f633d9125c224f4327127c4dd355b117b5d1cc" />
+  <project path="vendor/lineage" name="LineageOS/android_vendor_lineage" revision="e85694867b50377d7cfc82edd7417dde0b5ac386" />
   <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" revision="a935d59760761f3798917f1fe8f0273fb6740684" />
   <project path="device/samsung_slsi/sepolicy" name="LineageOS/android_device_samsung_slsi_sepolicy" revision="a7b5eb66618991c94fc76999844883ec13cbe339" />
 </manifest>

@@ -19,6 +19,8 @@ jobs:
         run: ./scripts/fetch-sources.sh
       - name: Validate Halium 10.0 scaffold
         run: ./scripts/validate-halium-scaffold.sh
+      - name: Test vendor blob tooling
+        run: ./scripts/test-vendor-tools.sh
       - name: Build SM-A202F kernel
         run: ./scripts/build-a20e.sh
       - name: Create test ramdisk

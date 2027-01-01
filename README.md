@@ -10,6 +10,7 @@ Build automation for the Samsung Galaxy A20E (SM-A202F), using the LineageOS 17.
 - Kernel image and European A20E DTBO variants
 - Kernel, DTBO, and boot/recovery image packaging
 - Halium 10.0/Q configuration and A20E device manifest scaffold
+- Vendor-blob extraction and validation tooling
 - A complete Ubuntu Touch system image is not yet available
 
 ## Quick start
@@ -52,7 +53,7 @@ The [Halium 10.0 scaffold](halium/README.md) adds an Android Q kernel configurat
 ./scripts/build-a20e-halium.sh
 ```
 
-The existing `scripts/build-a20e.sh` path remains Android P by default. The Halium scaffold does not include proprietary blobs or a complete Ubuntu Touch rootfs.
+The existing `scripts/build-a20e.sh` path remains Android P by default. The Halium scaffold does not include proprietary blobs or a complete Ubuntu Touch rootfs. See the [vendor-blob instructions](halium/README.md#vendor-blobs) for extraction and validation.
 
 ## GitHub Actions
 

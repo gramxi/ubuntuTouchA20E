@@ -22,11 +22,26 @@ cp halium/samsung_a20e.xml halium/devices/manifests/
 ./halium/devices/setup samsung_a20e
 ```
 
-The manifest pins the A20E device tree, universal7885 kernel, Samsung hardware repository, and SLSI sepolicy repository to the revisions used by this project.
+The manifest pins the A20E device tree, universal7885 kernel, Samsung hardware repository, SLSI sepolicy repository, and LineageOS extraction-tools repository to the revisions used by this project.
 
 ## Vendor blobs
 
-The manifest does not include proprietary blobs. Extract them from matching SM-A202F Android 10 or LineageOS 17.1 firmware using the A20E device tree's `proprietary-files.txt` and `extract-files.sh`. Place the extracted files under `vendor/samsung/a20e` in the Halium source tree. Do not commit proprietary blobs to this repository.
+The manifest does not include proprietary blobs. After fetching the pinned sources, extract them from a matching SM-A202F Android 10 or LineageOS 17.1 system:
+
+```bash
+./scripts/fetch-sources.sh
+./scripts/extract-vendor-blobs.sh /path/to/extracted/system
+```
+
+Use `./scripts/extract-vendor-blobs.sh adb` to extract from a connected device instead. The source must be `adb` or an extracted Android system directory; OTA zip images are not accepted by this wrapper. The script stages the device tree and LineageOS extraction tools in a temporary directory, extracts the blobs, and validates every path in `proprietary-files.txt` plus the generated vendor makefiles. The output location is printed at the end.
+
+To validate an existing Halium tree without extracting again:
+
+```bash
+LINEAGE_ROOT=/path/to/halium ./scripts/validate-vendor-blobs.sh
+```
+
+`PROPRIETARY_FILES` can override the blob list for testing. Do not commit proprietary blobs to this repository.
 
 ## Remaining work
 
