@@ -23,6 +23,10 @@ if [ "$source" = adb ]; then
     echo 'No adb device is online' >&2
     exit 1
   fi
+  if ! command -v git >/dev/null 2>&1; then
+    echo 'git is required for ADB extraction' >&2
+    exit 1
+  fi
 else
   if [ ! -d "$source" ]; then
     echo 'Source must be adb or an extracted Android system directory' >&2
@@ -42,7 +46,13 @@ mkdir -p "$stage/device/samsung/a20e" "$stage/vendor"
   cd "$stage/device/samsung/a20e"
   tar -xf -
 )
-ln -s "$vendor_lineage" "$stage/vendor/lineage"
+if [ "$source" = adb ]; then
+  mkdir -p "$stage/vendor/lineage/build/tools"
+  cp "$vendor_lineage/build/tools/extract_utils.sh" "$stage/vendor/lineage/build/tools/extract_utils.sh"
+  git -C "$stage/vendor/lineage" apply --unidiff-zero "$root/patches/adb-vendor-paths.patch"
+else
+  ln -s "$vendor_lineage" "$stage/vendor/lineage"
+fi
 chmod +x "$stage/device/samsung/a20e/extract-files.sh" "$stage/device/samsung/a20e/setup-makefiles.sh"
 if [ "$prop_list" != "$device_tree/proprietary-files.txt" ]; then
   cp "$prop_list" "$stage/device/samsung/a20e/proprietary-files.txt"
