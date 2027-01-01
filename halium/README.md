@@ -33,7 +33,7 @@ The manifest does not include proprietary blobs. After fetching the pinned sourc
 ./scripts/extract-vendor-blobs.sh /path/to/extracted/system
 ```
 
-Use `./scripts/extract-vendor-blobs.sh adb` to extract from a connected device instead. The source must be `adb` or an extracted Android system directory; OTA zip images are not accepted by this wrapper. The script stages the device tree and LineageOS extraction tools in a temporary directory, extracts the blobs, and validates every path in `proprietary-files.txt` plus the generated vendor makefiles. The output location is printed at the end.
+Use `./scripts/extract-vendor-blobs.sh adb` to extract from a connected device instead. ADB extraction tries `/system`, `/vendor`, `/product`, `/system_ext`, and `/odm` paths. The source must be `adb` or an extracted Android system directory; OTA zip images are not accepted by this wrapper. The script stages the device tree and LineageOS extraction tools in a temporary directory, extracts the blobs, and validates every path in `proprietary-files.txt` plus the generated vendor makefiles. The output location is printed at the end.
 
 To validate an existing Halium tree without extracting again:
 

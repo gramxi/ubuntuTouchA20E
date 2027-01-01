@@ -1,0 +1,17 @@
+--- a/build/tools/extract_utils.sh
++++ b/build/tools/extract_utils.sh
+@@ -1222,2 +1222,12 @@
+-        # try to pull
+-        adb pull "$1" "$2" >/dev/null 2>&1 && return 0
++        local REL="${1#/}"
++        REL="${REL#system/}"
++        local CANDIDATES=("$1")
++        if [[ "$REL" == vendor/* ]]; then
++            CANDIDATES+=("/$REL")
++        else
++            CANDIDATES+=("/$REL" "/product/$REL" "/system_ext/$REL" "/odm/$REL")
++        fi
++        local CANDIDATE
++        for CANDIDATE in "${CANDIDATES[@]}"; do
++            adb pull "$CANDIDATE" "$2" >/dev/null 2>&1 && return 0
++        done
