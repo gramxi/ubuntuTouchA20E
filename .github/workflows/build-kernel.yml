@@ -17,6 +17,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential bc bison flex libssl-dev libelf-dev git jq cpio ca-certificates
       - name: Fetch pinned sources
         run: ./scripts/fetch-sources.sh
+      - name: Validate Halium 10.0 scaffold
+        run: ./scripts/validate-halium-scaffold.sh
       - name: Build SM-A202F kernel
         run: ./scripts/build-a20e.sh
       - name: Create test ramdisk

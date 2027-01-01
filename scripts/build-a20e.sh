@@ -3,7 +3,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export KERNEL_DEFCONFIG=lineage-17.1_defconfig
-export ANDROID_MAJOR_VERSION=p
+export ANDROID_MAJOR_VERSION="${ANDROID_MAJOR_VERSION:-p}"
 
 "$root/scripts/build-kernel.sh"
 
